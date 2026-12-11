@@ -109,7 +109,7 @@
     </div>
 
     <div class="intro">
-      <p>В таблице ниже приведён, надеюсь, актуальный список проблем при работе OpenBSD на новом Apple MacBook Pro Retina, он же MacBook Pro 11,5, он же <a href="https://support.apple.com/en-gb/HT201300" target="_blank" rel="noopener">MacBook Pro Mid 2015</a>. У меня машина 11,5, но некоторые из этих проблем также затрагивают другие модели 2015 года, например 12,1. Если вы запускаете Linux на одном из этих MacBook, вы можете присоединиться к <a href="https://groups.google.com/forum/#!forum/linux-macbooks" target="_blank" rel="noopener">списку рассылки</a>, который мы создали для обсуждения проблем и исправлений по мере их изучения. Один непрошеный совет: если вы покупаете новый MacBook для Linux, сделайте себе одолжение — покупайте модель только с видеокартой Intel. Это менее сложная машина, и это избавит вас от проблем и сэкономит заряд батареи.</p>
+      <p>В таблице ниже приведён, актуальный список проблем при работе OpenBSD на новом Apple MacBook Pro Retina, он же MacBook Pro 11,5, он же <a href="https://support.apple.com/en-gb/HT201300" target="_blank" rel="noopener">MacBook Pro Mid 2015</a>. У меня машина 11,5, но некоторые из этих проблем также затрагивают другие модели 2015 года, например 12,1. Если вы запускаете Linux на одном из этих MacBook, вы можете присоединиться к <a href="https://groups.google.com/forum/#!forum/linux-macbooks" target="_blank" rel="noopener">списку рассылки</a>, который мы создали для обсуждения проблем и исправлений по мере их изучения. Один непрошеный совет: если вы покупаете новый MacBook для Linux, сделайте себе одолжение — покупайте модель только с видеокартой Intel. Это менее сложная машина, и это избавит вас от проблем и сэкономит заряд батареи.</p>
     </div>
 
     <table>
@@ -124,25 +124,25 @@
       <tbody>
         <tr>
           <td>Bluetooth</td>
-          <td class="status-fixed">Исправлено — 8.0</td>
+          <td class="status-fixed">Обходной путь</td>
           <td><a href="https://git.kernel.org/cgit/linux/kernel/git/stable/linux-stable.git/commit/?id=a72c9512bf2bef12c5e66a4d910c4b348fe31d61" target="_blank" rel="noopener">Коммит</a></td>
           <td>Контроллер Bluetooth распознаётся не полностью. Некоторые устройства, сопряжённые под OSX, могут продолжать работать. Обходной путь: применить <a href="https://git.kernel.org/cgit/linux/kernel/git/bluetooth/bluetooth-next.git/patch/?id=2af82d55442672e1429e36439a89e17896c2fb66" target="_blank" rel="noopener">этот патч</a>, который был <a href="https://git.kernel.org/cgit/linux/kernel/git/bluetooth/bluetooth-next.git/commit/?id=2af82d55442672e1429e36439a89e17896c2fb66" target="_blank" rel="noopener">закоммичен</a> в репозиторий bluetooth-next 20 октября 2015 г., а позднее <a href="https://git.kernel.org/cgit/linux/kernel/git/stable/linux-stable.git/commit/?id=a72c9512bf2bef12c5e66a4d910c4b348fe31d61" target="_blank" rel="noopener">закоммичен</a> в linux-stable для 4.4-rc1.</td>
         </tr>
         <tr>
           <td>Thunderbolt</td>
-          <td class="status-fixed">Исправлено — 8.0</td>
+          <td class="status-fixed">Обходной путь</td>
           <td><a href="https://bugzilla.kernel.org/show_bug.cgi?id=100191" target="_blank" rel="noopener">Баг 100191</a>, <a href="https://git.kernel.org/cgit/linux/kernel/git/next/linux-next.git/commit/?id=a42fb351ca1f340f8307468be765e3f77ddedda9" target="_blank" rel="noopener">Коммит</a></td>
           <td>Горячее подключение адаптеров thunderbolt 2 не работает. Адаптеры дисплея Thunderbolt после этого исправления могут по-прежнему не работать.</td>
         </tr>
         <tr>
           <td>Трекпад</td>
-          <td class="status-fixed">Исправлено — 8.0</td>
+          <td class="status-fixed">Работает</td>
           <td><a href="https://bugzilla.kernel.org/show_bug.cgi?id=96771" target="_blank" rel="noopener">Баг 86771</a></td>
-          <td>Трекпад не работает (без <a href="/files/hid.patch" target="_blank" rel="noopener">этого патча</a> и <a href="/files/input.patch" target="_blank" rel="noopener">этого патча</a>).</td>
+          <td>Трекпад работает (без <a href="/files/hid.patch" target="_blank" rel="noopener">этого патча</a> и <a href="/files/input.patch" target="_blank" rel="noopener">этого патча</a>).</td>
         </tr>
         <tr>
           <td>Wi-Fi</td>
-          <td class="status-fixed">Исправлено — 8.0</td>
+          <td class="status-fixed">Работает</td>
           <td><a href="https://bugzilla.kernel.org/show_bug.cgi?id=103201" target="_blank" rel="noopener">Баг 103201</a></td>
           <td>60-секундная задержка после загрузки до того, как беспроводной адаптер станет доступен. Возможно, проблема была только в Arch или в ядрах с включённой отладкой.</td>
         </tr>
@@ -154,7 +154,7 @@
         </tr>
         <tr>
           <td>Подсветка дисплея</td>
-          <td class="status-workaround">Обходной путь</td>
+          <td class="status-workaround">Работает</td>
           <td><a href="https://bugzilla.kernel.org/show_bug.cgi?id=105051" target="_blank" rel="noopener">Баг 105051</a></td>
           <td>Драйвер Radeon или apple_gmux устанавливает неверное значение max_brightness, что ломает управление подсветкой в GNOME. Обходной путь: откат <a href="https://lists.ubuntu.com/archives/kernel-team/2015-May/057060.html" target="_blank" rel="noopener">этого коммита</a> исправляет проблему.</td>
         </tr>
@@ -166,25 +166,25 @@
         </tr>
         <tr>
           <td>Управление питанием</td>
-          <td class="status-workaround">Обходной путь</td>
+          <td class="status-workaround">Работает</td>
           <td><a href="https://bugzilla.kernel.org/show_bug.cgi?id=101681" target="_blank" rel="noopener">Баг 101681</a></td>
           <td>Невозможно приостановить или разбудить машину. Это действительно боль... Обходной путь: применение <a href="https://bugzilla.kernel.org/show_bug.cgi?id=103211#c172" target="_blank" rel="noopener">этого патча</a> заставляет приостановку и возобновление работать! Очень волнующе.</td>
         </tr>
         <tr>
           <td>Управление питанием</td>
-          <td class="status-workaround">Обходной путь</td>
+          <td class="status-workaround">Работает</td>
           <td><a href="https://bugzilla.kernel.org/show_bug.cgi?id=103211" target="_blank" rel="noopener">Баг 103211</a></td>
           <td>Невозможно выключить машину. Обходной путь: применение <a href="https://bugzilla.kernel.org/show_bug.cgi?id=103211#c172" target="_blank" rel="noopener">этого патча</a> заставляет выключение работать правильно.</td>
         </tr>
         <tr>
           <td>Веб-камера</td>
-          <td class="status-workaround">Обходной путь</td>
+          <td class="status-workaround">Работает</td>
           <td><a href="https://github.com/patjak/bcwc_pcie" target="_blank" rel="noopener">patjak/bcwc_pcie</a></td>
-          <td>Веб-камера Facetime от Broadcom на основе PCIE не работает. Обходной путь: по сообщениям, драйвер сейчас работает. Подробности смотрите на <a href="https://github.com/patjak/bcwc_pcie/wiki/Get-Started" target="_blank" rel="noopener">странице «Начало работы» в их вики</a>.</td>
+          <td>Веб-камера Facetime от Broadcom на основе PCIE работает. Подробности смотрите на <a href="https://github.com/foxlib/facetimehd-openbsd" target="_blank" rel="noopener">странице «Начало работы» в их вики</a>.</td>
         </tr>
         <tr>
           <td>Wi-Fi</td>
-          <td class="status-unfixed">Не исправлено</td>
+          <td class="status-unfixed">Работает</td>
           <td><a href="https://bugzilla.kernel.org/show_bug.cgi?id=100201" target="_blank" rel="noopener">Баг 100201</a></td>
           <td>Падения и зависания, связанные с беспроводной сетью Broadcom. Это затрагивает не всех пользователей; у меня этой проблемы нет.</td>
         </tr>
