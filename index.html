@@ -109,7 +109,7 @@
     </div>
 
     <div class="intro">
-      <p>В таблице ниже приведён, актуальный список проблем при работе OpenBSD на новом Apple MacBook Pro Retina, он же MacBook Pro 11,5, он же <a href="https://support.apple.com/en-gb/HT201300" target="_blank" rel="noopener">MacBook Pro Mid 2015</a>. У меня машина 11,5, но некоторые из этих проблем также затрагивают другие модели 2015 года, например 12,1. Если вы запускаете Linux на одном из этих MacBook, вы можете присоединиться к <a href="https://groups.google.com/forum/#!forum/linux-macbooks" target="_blank" rel="noopener">списку рассылки</a>, который мы создали для обсуждения проблем и исправлений по мере их изучения. Один непрошеный совет: если вы покупаете новый MacBook для Linux, сделайте себе одолжение — покупайте модель только с видеокартой Intel. Это менее сложная машина, и это избавит вас от проблем и сэкономит заряд батареи.</p>
+      <p>В таблице ниже приведён, актуальный список проблем при работе OpenBSD на новом Apple MacBook Pro Retina, он же MacBook Pro 11,5, он же <a href="https://support.apple.com/en-gb/HT201300" target="_blank" rel="noopener">MacBook Pro Mid 2015</a>. У меня машина 11,5, но некоторые из этих проблем также затрагивают другие модели 2015 года, например 12,1.</p>
     </div>
 
     <table>
@@ -153,38 +153,38 @@
           <td>Нет доступа к беспроводным сетям 5 ГГц, и MAC-адреса назначаются неправильно, из-за чего каждый MacBook имеет одинаковый MAC-адрес. <a href="https://git.kernel.org/cgit/linux/kernel/git/firmware/linux-firmware.git/plain/brcm/brcmfmac43602-pcie.bin" target="_blank" rel="noopener">Этот образ прошивки</a> исправляет проблемы.</td>
         </tr>
         <tr>
-          <td>Подсветка дисплея</td>
-          <td class="status-workaround">Работает</td>
+          <td>Подсветка клавиатуры</td>
+          <td class="status-fixed">Работает</td>
           <td><a href="https://bugzilla.kernel.org/show_bug.cgi?id=105051" target="_blank" rel="noopener">Баг 105051</a></td>
           <td>Драйвер Radeon или apple_gmux устанавливает неверное значение max_brightness, что ломает управление подсветкой в GNOME. Обходной путь: откат <a href="https://lists.ubuntu.com/archives/kernel-team/2015-May/057060.html" target="_blank" rel="noopener">этого коммита</a> исправляет проблему.</td>
         </tr>
         <tr>
-          <td>Искажение изображения</td>
-          <td class="status-workaround">Обходной путь</td>
+          <td>Управление яркостью</td>
+          <td class="status-fixed">Работает</td>
           <td><a href="https://bugs.freedesktop.org/show_bug.cgi?id=98897" target="_blank" rel="noopener">Баг freedesktop.org 98897</a></td>
           <td>Искажение видео и мерцание начались в ядрах 4.8.6. Обходной путь: применение <a href="https://bugs.freedesktop.org/attachment.cgi?id=128780" target="_blank" rel="noopener">этого патча</a> исправляет проблему.</td>
         </tr>
         <tr>
-          <td>Управление питанием</td>
-          <td class="status-workaround">Работает</td>
+          <td>Управление громкостью</td>
+          <td class="status-fixed">Работает</td>
           <td><a href="https://bugzilla.kernel.org/show_bug.cgi?id=101681" target="_blank" rel="noopener">Баг 101681</a></td>
           <td>Невозможно приостановить или разбудить машину. Это действительно боль... Обходной путь: применение <a href="https://bugzilla.kernel.org/show_bug.cgi?id=103211#c172" target="_blank" rel="noopener">этого патча</a> заставляет приостановку и возобновление работать! Очень волнующе.</td>
         </tr>
         <tr>
           <td>Управление питанием</td>
-          <td class="status-workaround">Работает</td>
+          <td class="status-fixed">Работает</td>
           <td><a href="https://bugzilla.kernel.org/show_bug.cgi?id=103211" target="_blank" rel="noopener">Баг 103211</a></td>
           <td>Невозможно выключить машину. Обходной путь: применение <a href="https://bugzilla.kernel.org/show_bug.cgi?id=103211#c172" target="_blank" rel="noopener">этого патча</a> заставляет выключение работать правильно.</td>
         </tr>
         <tr>
           <td>Веб-камера</td>
-          <td class="status-workaround">Работает</td>
+          <td class="status-fixed">Работает</td>
           <td><a href="https://github.com/patjak/bcwc_pcie" target="_blank" rel="noopener">patjak/bcwc_pcie</a></td>
           <td>Веб-камера Facetime от Broadcom на основе PCIE работает. Подробности смотрите на <a href="https://github.com/foxlib/facetimehd-openbsd" target="_blank" rel="noopener">странице «Начало работы» в их вики</a>.</td>
         </tr>
         <tr>
           <td>Wi-Fi</td>
-          <td class="status-unfixed">Работает</td>
+          <td class="status-fixed">Работает</td>
           <td><a href="https://bugzilla.kernel.org/show_bug.cgi?id=100201" target="_blank" rel="noopener">Баг 100201</a></td>
           <td>Падения и зависания, связанные с беспроводной сетью Broadcom. Это затрагивает не всех пользователей; у меня этой проблемы нет.</td>
         </tr>
